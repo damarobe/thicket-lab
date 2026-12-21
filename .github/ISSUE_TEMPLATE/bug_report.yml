@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in the app or the replication does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: view
+    attributes:
+      label: Where
+      options:
+        - Overview
+        - Forest Belief
+        - Active Perception
+        - Localization
+        - Closed-Loop Flight
+        - Model Training
+        - Replication
+        - Runtime
+        - REST API / command line
+        - Installation
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Include seeds and slider values where they matter.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log or browser console output
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Python version, PyTorch version, browser"

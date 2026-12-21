@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pt binary
+*.png binary
+*.gif binary
+frontend/vendor/** linguist-vendored
+results/*.json linguist-generated
+docs/** linguist-documentation

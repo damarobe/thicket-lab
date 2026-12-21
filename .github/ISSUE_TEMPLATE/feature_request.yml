@@ -1,0 +1,15 @@
+name: Feature or experiment request
+description: Suggest a new view, method, baseline or experiment
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Which part of the method or the study it would help to understand or test.

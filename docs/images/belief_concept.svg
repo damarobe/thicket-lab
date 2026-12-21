@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .s{fill:#9fb8af;font-size:13px}
+      .h{fill:#e6f1ec;font-size:16px;font-weight:700}
+      .lab{font-size:12.5px;font-weight:600}
+      .m{fill:#f5b041;font-family:Menlo,Consolas,monospace;font-size:12.5px}
+    </style>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#5d6b72" stroke-width="2"/></pattern>
+    <radialGradient id="leaf"><stop offset="0" stop-color="#4f9a5a" stop-opacity=".9"/><stop offset="1" stop-color="#2d6b3a" stop-opacity=".55"/></radialGradient>
+  </defs>
+  <rect width="1100" height="470" rx="18" fill="#0a1311"/>
+  <text x="36" y="42" class="h">Hidden-branch belief: keep competing hypotheses, never read unseen space as free</text>
+
+  <!-- left panel: what the camera sees -->
+  <g transform="translate(36,70)">
+    <rect width="500" height="370" rx="12" fill="#0f1a17" stroke="#24382f"/>
+    <text x="16" y="28" class="h" font-size="14">(a) Observation from the current viewpoint</text>
+    <!-- frustum -->
+    <path d="M40 210 L480 80 L480 340 Z" fill="#5ab0ff" fill-opacity=".07" stroke="#5ab0ff" stroke-opacity=".5"/>
+    <!-- occlusion shadow -->
+    <path d="M232 190 L480 140 L480 250 L232 228 Z" fill="url(#hatch)" opacity=".55"/>
+    <text x="370" y="200" class="lab" fill="#a7b3ba">occluded</text>
+    <!-- trunk -->
+    <rect x="96" y="60" width="26" height="300" rx="5" fill="#6d5038"/>
+    <!-- observed branch -->
+    <path d="M122 220 C160 214 190 210 222 206" stroke="#3ddc97" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="222" cy="206" r="6" fill="#ffd24d"/>
+    <text x="150" y="246" class="lab" fill="#3ddc97">observed fragment</text>
+    <text x="228" y="180" class="lab" fill="#ffd24d">dangling end</text>
+    <!-- foliage -->
+    <circle cx="232" cy="209" r="22" fill="url(#leaf)"/>
+    <!-- thin missed branch -->
+    <path d="M300 300 C340 288 380 286 430 290" stroke="#f5b041" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+    <text x="300" y="320" class="lab" fill="#f5b041">thin branch, below pixel resolution</text>
+    <!-- uav -->
+    <g transform="translate(40,210)"><circle r="9" fill="#e6f1ec"/><circle r="4" fill="#5ab0ff"/></g>
+    <text x="16" y="355" class="s">Depth holes and occluded rays stay <tspan fill="#e6f1ec" font-weight="600">unknown</tspan>, not background.</text>
+  </g>
+
+  <!-- right panel: posterior -->
+  <g transform="translate(564,70)">
+    <rect width="500" height="370" rx="12" fill="#0f1a17" stroke="#24382f"/>
+    <text x="16" y="28" class="h" font-size="14">(b) Posterior q(G | o) and the corridor 𝒞</text>
+    <!-- unknown region -->
+    <ellipse cx="300" cy="190" rx="120" ry="95" fill="url(#hatch)" opacity=".35"/>
+    <text x="330" y="96" class="lab" fill="#a7b3ba">m_seen = 0 → floor p_U</text>
+    <!-- corridor -->
+
+    <!-- trunk + observed -->
+    <rect x="70" y="60" width="26" height="300" rx="5" fill="#6d5038"/>
+    <rect x="60" y="238" width="420" height="44" rx="22" fill="#f5b041" fill-opacity=".12" stroke="#f5b041" stroke-dasharray="6 4"/>
+    <text x="110" y="302" class="lab" fill="#f5b041">prospective swept volume 𝒱(π) / corridor 𝒞</text>
+    <path d="M96 172 C130 168 160 166 196 164" stroke="#3ddc97" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="196" cy="164" r="6" fill="#ffd24d"/>
+    <!-- hypotheses -->
+    <path d="M196 164 C250 150 300 130 360 118" stroke="#5ab0ff" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+    <path d="M196 164 C250 170 300 200 340 262" stroke="#ff6b8a" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+    <path d="M196 164 C240 180 290 205 300 216" stroke="#b48cff" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+    <text x="368" y="120" class="lab" fill="#5ab0ff">G⁽¹⁾  α=0.52</text>
+    <text x="348" y="250" class="lab" fill="#ff6b8a">G⁽²⁾  α=0.31  hits 𝒞</text>
+    <text x="250" y="232" class="lab" fill="#b48cff">G⁽³⁾ 0.17</text>
+    <text x="16" y="330" class="m">p_occ(x) = (1/M) Σ_m 1{x ∈ O(G⁽ᵐ⁾)}</text>
+    <text x="16" y="352" class="m">p̃(x)   = max{ p_occ(x), p_U · (1 − m_seen(x)) }</text>
+  </g>
+</svg>

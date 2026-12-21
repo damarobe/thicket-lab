@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata, and cite the THICKET manuscript listed under references."
+title: "THICKET Lab: interactive implementation and simulation replication of topology-aware hidden-branch beliefs and counterfactual active perception for UAV navigation in dense forests"
+type: software
+version: 1.0.0
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/damarobe/thicket-lab"
+authors:
+  - family-names: Maskeliūnas
+    given-names: Rytis
+    affiliation: "Centre of Real-Time Computer Systems, Kaunas University of Technology"
+  - family-names: Kurti
+    given-names: Arianit
+    affiliation: "Department of Computer Science and Media Technology, Linnaeus University"
+  - family-names: Damaševičius
+    given-names: Robertas
+    affiliation: "Centre of Real-Time Computer Systems, Kaunas University of Technology"
+keywords:
+  - autonomous UAV
+  - forest robotics
+  - active perception
+  - belief-space planning
+  - GNSS-denied navigation
+  - chance-constrained control
+references:
+  - type: unpublished
+    title: "Topology-Aware Hidden-Branch Beliefs and Counterfactual Active Perception for Risk-Constrained UAV Navigation in Dense Forests"
+    authors:
+      - family-names: Maskeliūnas
+        given-names: Rytis
+      - family-names: Kurti
+        given-names: Arianit
+      - family-names: Damaševičius
+        given-names: Robertas
+    year: 2026
+    notes: "Manuscript"

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" width="1100" height="430" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .h{fill:#e6f1ec;font-size:16px;font-weight:700}
+      .lab{font-size:12.5px;font-weight:600}
+      .s{fill:#9fb8af;font-size:13px}
+      .m{fill:#f5b041;font-family:Menlo,Consolas,monospace;font-size:12.5px}
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3ddc97"/></marker>
+  </defs>
+  <rect width="1100" height="430" rx="18" fill="#0a1311"/>
+  <text x="36" y="42" class="h">Counterfactual active perception (top-down): look where the ambiguity changes the decision</text>
+  <g transform="translate(36,64)">
+    <rect width="680" height="340" rx="12" fill="#0f1a17" stroke="#24382f"/>
+    <!-- corridor -->
+    <path d="M80 200 C220 190 360 196 640 186" stroke="#f5b041" stroke-opacity=".18" stroke-width="44" fill="none" stroke-linecap="round"/>
+    <path d="M80 200 C220 190 360 196 640 186" stroke="#f5b041" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+    <text x="520" y="230" class="lab" fill="#f5b041">corridor 𝒞</text>
+    <!-- current view and shadow -->
+    <path d="M80 200 L520 90 L520 320 Z" fill="#9fb8af" fill-opacity=".05"/>
+    <path d="M196 178 L520 132 L520 230 L196 206 Z" fill="#5d6b72" fill-opacity=".35"/>
+    <circle cx="190" cy="192" r="16" fill="#6d5038"/>
+    <text x="150" y="160" class="lab" fill="#c9a37f">occluding trunk</text>
+    <!-- hypotheses near corridor -->
+    <circle cx="330" cy="100" r="11" fill="#6d5038"/>
+    <path d="M338 108 C350 140 356 170 360 205" stroke="#ff6b8a" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+    <path d="M338 108 C380 118 420 120 470 112" stroke="#5ab0ff" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+    <ellipse cx="360" cy="200" rx="30" ry="18" fill="#ff6b8a" fill-opacity=".12" stroke="#ff6b8a" stroke-dasharray="4 3"/>
+    <text x="396" y="168" class="lab" fill="#ff6b8a">collision-critical G_𝒞  (q = 0.5 → 1 bit)</text>
+    <!-- uav and candidates -->
+    <g transform="translate(80,200)"><circle r="10" fill="#e6f1ec"/><circle r="4" fill="#5ab0ff"/></g>
+    <text x="40" y="236" class="lab" fill="#e6f1ec">b_t</text>
+    <path d="M80 200 C90 240 110 262 140 272" stroke="#3ddc97" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+    <g transform="translate(146,274)"><circle r="9" fill="#3ddc97"/></g>
+    <path d="M146 274 L470 130 L520 210 Z" fill="#3ddc97" fill-opacity=".1" stroke="#3ddc97" stroke-opacity=".6"/>
+    <text x="160" y="306" class="lab" fill="#3ddc97">a★ side-step: both hypotheses become visible</text>
+    <path d="M80 200 L70 120" stroke="#ff6b8a" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+    <text x="30" y="110" class="lab" fill="#ff6b8a">a₁: risk &gt; ε</text>
+  </g>
+  <g transform="translate(740,64)">
+    <rect width="324" height="340" rx="12" fill="#0f1a17" stroke="#24382f"/>
+    <text x="18" y="32" class="h" font-size="14">Scoring each maneuver a</text>
+    <text x="18" y="66" class="m">IG_𝒞(a) = H(G_𝒞|b) − E_o'[H(G_𝒞|b,o',a)]</text>
+    <text x="18" y="92" class="m">Q(a) = ÎG_𝒞 − η_d d − η_e E − η_r Risk</text>
+    <text x="18" y="130" class="s">• only edges that can intersect the</text>
+    <text x="18" y="148" class="s">  reachable tube count</text>
+    <text x="18" y="176" class="s">• predicted observations: FOV, known</text>
+    <text x="18" y="194" class="s">  occluders, pixel-width detectability</text>
+    <text x="18" y="222" class="s">• maneuvers obey the same chance</text>
+    <text x="18" y="240" class="s">  constraint as the planner</text>
+    <text x="18" y="268" class="s">• realised value checked afterwards:</text>
+    <text x="18" y="290" class="m">VOI = J(π_before) − J(π_after) − c(a)</text>
+  </g>
+</svg>

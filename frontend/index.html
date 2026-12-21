@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THICKET Lab — Hidden-Branch Beliefs &amp; Counterfactual Active Perception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="/static/vendor/plotly.min.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 3v34M20 14l11-6M20 20L9 13M20 26l12-6%22 stroke=%22%233ddc97%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" class="logo" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#5ab0ff"/></linearGradient></defs>
+        <path d="M20 3 L20 37" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 14 L31 8 M20 20 L9 13 M20 26 L32 20 M20 31 L11 27" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M31 8 L36 11" stroke="#f5b041" stroke-width="2" stroke-dasharray="2 2" stroke-linecap="round"/>
+        <circle cx="9" cy="13" r="2.2" fill="#3ddc97"/>
+      </svg>
+      <div>
+        <div class="brand-name">THICKET<span>Lab</span></div>
+        <div class="brand-sub">belief-space UAV navigation</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="overview"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Overview</button>
+      <div class="nav-group">Method</div>
+      <button class="nav-item" data-view="belief"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 9l6-4M12 13l-6-4M12 17l5-3"/></svg>Forest Belief<span class="tag">1–3</span></button>
+      <button class="nav-item" data-view="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>Active Perception<span class="tag">5</span></button>
+      <button class="nav-item" data-view="loc"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/></svg>Localization<span class="tag">4</span></button>
+      <button class="nav-item" data-view="nav"><svg viewBox="0 0 24 24"><path d="M3 20c4-1 5-7 9-8s6 3 9-6"/><circle cx="21" cy="6" r="1.5"/></svg>Closed-Loop Flight<span class="tag">6</span></button>
+      <button class="nav-item" data-view="train"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg>Model Training</button>
+      <div class="nav-group">Study</div>
+      <button class="nav-item" data-view="rep"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg>Replication</button>
+      <button class="nav-item" data-view="runtime"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Runtime</button>
+    </nav>
+    <div class="side-foot">
+      <div class="status-line"><span class="dot" id="st-backend"></span>Backend <b id="st-torch">—</b></div>
+      <div class="status-line"><span class="dot" id="st-model"></span>MDN ensemble</div>
+      <div class="status-line"><span class="dot" id="st-results"></span>Replication results</div>
+      <div class="credit">Centre of Real-Time Computer Systems<br>Kaunas University of Technology</div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">Overview</h1>
+        <p id="page-sub">Topology-aware hidden-branch beliefs and counterfactual active perception for risk-constrained UAV navigation in dense forests</p>
+      </div>
+      <div class="top-actions">
+        <label class="switch" title="Overlay values reported in the manuscript"><input type="checkbox" id="show-paper" checked><span></span>Paper overlay</label>
+      </div>
+    </header>
+
+    <!-- ---------------- OVERVIEW ---------------- -->
+    <section class="view active" id="view-overview">
+      <div class="hero card">
+        <div class="hero-text">
+          <div class="eyebrow">Interactive implementation · simulation replication</div>
+          <h2>Reason about hidden vegetation in terms of what matters for the <em>next decision</em>.</h2>
+          <p>THICKET keeps several hypotheses for occluded branch structure, refuses to read unseen space as free, chooses views that resolve <em>collision-relevant</em> ambiguity, and screens trajectories under a chance constraint with an independent supervisor. This lab runs every stage live on a procedural under-canopy forest and replicates the study's tables and figures.</p>
+          <div class="hero-btns">
+            <button class="btn primary" data-goto="belief">Explore the branch posterior</button>
+            <button class="btn" data-goto="nav">Fly a closed-loop episode</button>
+            <button class="btn ghost" data-goto="rep">Open replication</button>
+          </div>
+        </div>
+        <div class="hero-viz" id="hero-viz"></div>
+      </div>
+      <div class="pipeline" id="pipeline"></div>
+      <div class="section-title">Headline results <span class="muted">simulator replication vs. manuscript</span></div>
+      <div class="kpi-grid" id="kpis"></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-h">Navigation outcome by method</div><div class="plot" id="ov-nav"></div></div>
+        <div class="card"><div class="card-h">Collision-critical false negatives</div><div class="plot" id="ov-fn"></div></div>
+      </div>
+    </section>
+
+    <!-- ---------------- FOREST BELIEF ---------------- -->
+    <section class="view" id="view-belief">
+      <div class="workspace">
+        <div class="panel controls">
+          <div class="panel-h">Forest scene</div>
+          <div class="field"><label>Seed</label><input type="number" id="b-seed" value="11"></div>
+          <div class="field"><label>Trunk density <output id="o-b-dens">0.11</output></label><input type="range" id="b-dens" min="0.05" max="0.2" step="0.01" value="0.11"></div>
+          <div class="field"><label>Occlusion (foliage) <output id="o-b-fol">1.0</output></label><input type="range" id="b-fol" min="0.3" max="2.6" step="0.1" value="1.0"></div>
+          <div class="field"><label>Branch thickness <output id="o-b-rad">1.0</output></label><input type="range" id="b-rad" min="0.5" max="1.5" step="0.05" value="1.0"></div>
+          <div class="field"><label>Understory stems <output id="o-b-und">12</output></label><input type="range" id="b-und" min="0" max="30" step="1" value="12"></div>
+          <div class="field"><label>Species</label><select id="b-sp"><option value="mixed">Mixed</option><option value="conifer">Conifer</option><option value="broadleaf">Broadleaf</option></select></div>
+          <div class="panel-h">Sensing</div>
+          <div class="field"><label>Viewpoint x <output id="o-b-x">2.4</output> m</label><input type="range" id="b-x" min="0.8" max="14" step="0.1" value="2.4"></div>
+          <div class="field"><label>Viewpoint y <output id="o-b-y">0.0</output> m</label><input type="range" id="b-y" min="-3" max="3" step="0.1" value="0"></div>
+          <div class="field"><label>Yaw <output id="o-b-yaw">0</output>°</label><input type="range" id="b-yaw" min="-60" max="60" step="1" value="0"></div>
+          <div class="field"><label>Views in sweep <output id="o-b-nv">4</output></label><input type="range" id="b-nv" min="1" max="8" step="1" value="4"></div>
+          <div class="field"><label>Depth-hole rate <output id="o-b-hole">0.04</output></label><input type="range" id="b-hole" min="0" max="0.6" step="0.02" value="0.04"></div>
+          <div class="panel-h">Posterior</div>
+          <div class="field"><label>Perception method</label><select id="b-method"></select></div>
+          <div class="field"><label>Posterior samples M <output id="o-b-M">16</output></label><input type="range" id="b-M" min="2" max="48" step="2" value="16"></div>
+          <button class="btn primary block" id="b-run">Generate &amp; infer</button>
+          <div class="hint">Drag to orbit · right-drag / shift-drag to pan · wheel to zoom · double-click to reset</div>
+        </div>
+        <div class="viewport">
+          <canvas id="gl-belief"></canvas>
+          <div class="vp-overlay tl" id="b-legend"></div>
+          <div class="vp-overlay tr layers" id="b-layers"></div>
+          <div class="vp-overlay bl mono" id="b-info"></div>
+          <div class="vp-busy" id="b-busy"><div class="spinner"></div><span>Sampling the branch-graph posterior…</span></div>
+        </div>
+        <div class="panel inspector">
+          <div class="panel-h">Perception & topology (E1–E2)</div>
+          <div class="metric-grid" id="b-metrics"></div>
+          <div class="panel-h">Floored occupancy p̃(x) at flight altitude <span class="info" title="Eq. 12: max(p_occ, p_U(1-m_seen))">ⓘ</span></div>
+          <div class="seg" id="b-slice-mode"><button data-k="ptilde" class="on">p̃</button><button data-k="p">p_occ</button><button data-k="unknown">unknown</button></div>
+          <div class="plot sm" id="b-slice"></div>
+          <div class="panel-h">Endpoint uncertainty (ensemble)</div>
+          <div class="plot sm" id="b-unc"></div>
+          <div class="counts" id="b-counts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- ACTIVE PERCEPTION ---------------- -->
+    <section class="view" id="view-active">
+      <div class="workspace">
+        <div class="panel controls">
+          <div class="panel-h">Candidate corridor 𝒞</div>
+          <p class="note">Uses the scene generated in <b>Forest Belief</b>. Only hypotheses that can intersect the reachable tube around 𝒞 contribute to IG<sub>𝒞</sub> (Eq. 9).</p>
+          <div class="field"><label>Lateral offset <output id="o-a-lat">0.0</output> m</label><input type="range" id="a-lat" min="-2.5" max="2.5" step="0.1" value="0"></div>
+          <div class="field"><label>Length <output id="o-a-len">5.0</output> m</label><input type="range" id="a-len" min="2" max="8" step="0.2" value="5"></div>
+          <button class="btn primary block" id="a-eval">Score sensing maneuvers</button>
+          <button class="btn block" id="a-exec" disabled>Execute best &amp; re-observe</button>
+          <div class="panel-h">Objective (Eq. 10)</div>
+          <div class="eq">Q<sub>view</sub>(a) = ÎG<sub>𝒞</sub>(a) − η<sub>d</sub>d(a) − η<sub>e</sub>E(a) − η<sub>r</sub>R̂isk(a)</div>
+          <div class="note">η<sub>d</sub>=0.12 /m · η<sub>e</sub>=0.05 · η<sub>r</sub>=2.0 · maneuvers must satisfy the same chance constraint (ε = 0.10).</div>
+          <div class="ent-box" id="a-ent"></div>
+        </div>
+        <div class="viewport">
+          <canvas id="gl-active"></canvas>
+          <div class="vp-overlay tl" id="a-legend"></div>
+          <div class="vp-busy" id="a-busy"><div class="spinner"></div><span>Rendering counterfactual observations…</span></div>
+        </div>
+        <div class="panel inspector">
+          <div class="panel-h">Maneuver scores</div>
+          <div class="plot md" id="a-bars"></div>
+          <div class="panel-h">Ranking</div>
+          <div class="table-wrap"><table class="tbl" id="a-table"></table></div>
+          <div class="panel-h">Collision-critical groups</div>
+          <div class="plot sm" id="a-groups"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- LOCALIZATION ---------------- -->
+    <section class="view" id="view-loc">
+      <div class="toolbar card">
+        <div class="field inline"><label>Seed</label><input type="number" id="l-seed" value="3"></div>
+        <div class="field inline"><label>Odometry</label><select id="l-odo"><option value="vins">VINS-class</option><option value="vio">Reactive VIO</option></select></div>
+        <div class="field inline"><label>Perturbation rate <output id="o-l-pert">0.06</output></label><input type="range" id="l-pert" min="0" max="0.3" step="0.01" value="0.06"></div>
+        <div class="field inline"><label>Landmark blackout <output id="o-l-bo">12</output> steps</label><input type="range" id="l-bo" min="0" max="30" step="1" value="12"></div>
+        <div class="field inline"><label>Trunk density <output id="o-l-dens">0.09</output></label><input type="range" id="l-dens" min="0.04" max="0.18" step="0.01" value="0.09"></div>
+        <button class="btn primary" id="l-run">Run estimators</button>
+      </div>
+      <div class="grid-2">
+        <div class="card"><div class="card-h">Top-down trajectories &amp; trunk landmarks</div><div class="plot lg" id="l-traj"></div></div>
+        <div class="card"><div class="card-h">Position error over time <span class="muted">shaded: landmark blackout</span></div><div class="plot lg" id="l-err"></div></div>
+        <div class="card"><div class="card-h">Pose σ and clearance inflation r<sub>inflate</sub> (Eq. 14)</div><div class="plot" id="l-sig"></div></div>
+        <div class="card"><div class="card-h">Covariance consistency (NEES) &amp; associations</div><div class="plot" id="l-nees"></div></div>
+      </div>
+      <div class="card"><div class="card-h">E3 metrics</div><div class="table-wrap"><table class="tbl" id="l-table"></table></div></div>
+    </section>
+
+    <!-- ---------------- NAVIGATION ---------------- -->
+    <section class="view" id="view-nav">
+      <div class="toolbar card">
+        <div class="field inline"><label>Method</label><select id="n-method"></select></div>
+        <div class="field inline"><label>Ablation</label><select id="n-abl"></select></div>
+        <div class="field inline"><label>Stress</label><select id="n-stress"></select></div>
+        <div class="field inline"><label>Seed</label><input type="number" id="n-seed" value="4"></div>
+        <label class="switch"><input type="checkbox" id="n-field"><span></span>Field proxy</label>
+        <button class="btn primary" id="n-run">Fly episode</button>
+        <div class="job" id="n-job"></div>
+      </div>
+      <div class="nav-layout">
+        <div class="viewport tall">
+          <canvas id="gl-nav"></canvas>
+          <div class="vp-overlay tl" id="n-legend"></div>
+          <div class="vp-overlay tr hud mono" id="n-hud"></div>
+          <div class="timeline">
+            <button class="icon-btn" id="n-play" title="Play / pause">▶</button>
+            <input type="range" id="n-t" min="0" max="0" value="0">
+            <span class="mono" id="n-tlab">t = 0.0 s</span>
+            <select id="n-speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+            <label class="switch sm"><input type="checkbox" id="n-follow" checked><span></span>Follow</label>
+          </div>
+        </div>
+        <div class="nav-side">
+          <div class="outcome" id="n-outcome"></div>
+          <div class="card"><div class="card-h">Belief risk U<sub>k</sub> of best candidate vs ε</div><div class="plot sm" id="n-risk"></div></div>
+          <div class="card"><div class="card-h">Clearance, collision radius R and σ<sub>xy</sub></div><div class="plot sm" id="n-clear"></div></div>
+          <div class="card"><div class="card-h">Mode timeline</div><div class="plot xs" id="n-mode"></div></div>
+          <div class="card"><div class="card-h">Stage time per step (ms)</div><div class="plot xs" id="n-stage"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- TRAINING ---------------- -->
+    <section class="view" id="view-train">
+      <div class="toolbar card">
+        <div class="field inline"><label>Training scenes <output id="o-t-sc">12</output></label><input type="range" id="t-sc" min="4" max="40" step="1" value="12"></div>
+        <div class="field inline"><label>Epochs <output id="o-t-ep">30</output></label><input type="range" id="t-ep" min="5" max="80" step="1" value="30"></div>
+        <div class="field inline"><label>Seed</label><input type="number" id="t-seed" value="0"></div>
+        <button class="btn primary" id="t-run">Train MDN ensemble</button>
+        <div class="job" id="t-job"></div>
+      </div>
+      <div class="grid-3">
+        <div class="card span-2"><div class="card-h">Negative log-likelihood · 3 bootstrap members (train / validation)</div><div class="plot lg" id="t-loss"></div></div>
+        <div class="card"><div class="card-h">Completion decoder</div><div id="t-card" class="model-card"></div></div>
+        <div class="card"><div class="card-h">PIT histograms (calibrated ⇒ flat)</div><div class="plot" id="t-pit"></div></div>
+        <div class="card"><div class="card-h">90 % interval coverage</div><div class="plot" id="t-cov"></div></div>
+        <div class="card"><div class="card-h">Hidden-segment length: predicted vs true</div><div class="plot" id="t-scatter"></div></div>
+      </div>
+    </section>
+
+    <!-- ---------------- REPLICATION ---------------- -->
+    <section class="view" id="view-rep">
+      <div class="toolbar card">
+        <div class="rep-modes">
+          <button class="btn" data-mode="quick">Quick run</button>
+          <button class="btn" data-mode="standard">Standard</button>
+          <button class="btn primary" data-mode="full">Full replication</button>
+        </div>
+        <div class="job wide" id="r-job"></div>
+        <div class="muted" id="r-meta"></div>
+      </div>
+      <div class="tabs" id="r-tabs">
+        <button class="on" data-tab="perc">E1–E2 Perception</button>
+        <button data-tab="navt">E4–E5 Navigation</button>
+        <button data-tab="abl">Ablation</button>
+        <button data-tab="sens">Sensitivity</button>
+        <button data-tab="rob">E6 Robustness</button>
+        <button data-tab="cal">Calibration</button>
+        <button data-tab="locr">E3 Localization</button>
+        <button data-tab="for">Collision forensics</button>
+      </div>
+      <div class="tab-pane on" id="tab-perc">
+        <div class="card"><div class="card-h">Table I — perception &amp; topology <span class="muted">sim mean ± 95 % CI · paper in brackets</span></div><div class="table-wrap"><table class="tbl" id="r-perc-table"></table></div></div>
+        <div class="card"><div class="card-h">Fig. 3 — perception metrics with uncertainty intervals</div><div class="plot xl" id="r-perc-plot"></div></div>
+      </div>
+      <div class="tab-pane" id="tab-navt">
+        <div class="card"><div class="card-h">Table II — risk-conditioned navigation</div><div class="table-wrap"><table class="tbl" id="r-nav-table"></table></div></div>
+        <div class="grid-2">
+          <div class="card"><div class="card-h">Mission success (± 95 % CI)</div><div class="plot" id="r-nav-succ"></div></div>
+          <div class="card"><div class="card-h">Collisions per km</div><div class="plot" id="r-nav-coll"></div></div>
+          <div class="card"><div class="card-h">Completion–risk trade-off</div><div class="plot" id="r-nav-trade"></div></div>
+          <div class="card"><div class="card-h">Outcome composition</div><div class="plot" id="r-nav-comp"></div></div>
+        </div>
+      </div>
+      <div class="tab-pane" id="tab-abl">
+        <div class="card"><div class="card-h">Table III — module ablation</div><div class="table-wrap"><table class="tbl" id="r-abl-table"></table></div></div>
+        <div class="card"><div class="card-h">Fig. 4 — reference-anchored ablation waterfall</div><div class="plot xl" id="r-abl-plot"></div></div>
+      </div>
+      <div class="tab-pane" id="tab-sens">
+        <div class="grid-2">
+          <div class="card"><div class="card-h">Fig. 5a — branch-diameter sensitivity (recall)</div><div class="plot lg" id="r-diam"></div></div>
+          <div class="card"><div class="card-h">Fig. 5b — occlusion sensitivity (critical FN)</div><div class="plot lg" id="r-occ"></div></div>
+        </div>
+        <div class="card"><div class="card-h">Fig. 5c — relative critical-FN reduction vs RGB</div><div class="plot" id="r-occ-rel"></div></div>
+      </div>
+      <div class="tab-pane" id="tab-rob">
+        <div class="grid-2">
+          <div class="card"><div class="card-h">Fig. 6 — robustness fingerprint (simulator)</div><div class="plot lg" id="r-rob-sim"></div></div>
+          <div class="card"><div class="card-h">Fig. 6 — robustness fingerprint (paper)</div><div class="plot lg" id="r-rob-paper"></div></div>
+        </div>
+        <div class="card"><div class="card-h">Caution vs unsafety: stop rate against collision rate</div><div class="plot" id="r-rob-scatter"></div></div>
+      </div>
+      <div class="tab-pane" id="tab-cal">
+        <div class="grid-2">
+          <div class="card"><div class="card-h">Collision-risk reliability (candidate level)</div><div class="plot lg" id="r-rel"></div></div>
+          <div class="card"><div class="card-h">Cost-weighted selective risk vs coverage (c<sub>FN</sub> = 5)</div><div class="plot lg" id="r-rc"></div></div>
+        </div>
+        <div class="card"><div class="card-h">Decision value of information (Eq. 19)</div><div class="plot" id="r-voi"></div></div>
+      </div>
+      <div class="tab-pane" id="tab-locr">
+        <div class="card"><div class="card-h">E3 localization summary across stands</div><div class="table-wrap"><table class="tbl" id="r-loc-table"></table></div></div>
+        <div class="card"><div class="card-h">Example run</div><div class="plot lg" id="r-loc-plot"></div></div>
+      </div>
+      <div class="tab-pane" id="tab-for">
+        <div class="card"><div class="card-h">What did each method hit? <span class="muted">diameter of the struck branch vs whether it was ever detected</span></div><div class="plot lg" id="r-for"></div></div>
+      </div>
+    </section>
+
+    <!-- ---------------- RUNTIME ---------------- -->
+    <section class="view" id="view-runtime">
+      <div class="grid-2">
+        <div class="card"><div class="card-h">THICKET per-stage latency (p50 / p95 / p99)</div><div class="plot lg" id="rt-stage"></div></div>
+        <div class="card"><div class="card-h">End-to-end step latency distribution</div><div class="plot lg" id="rt-hist"></div></div>
+      </div>
+      <div class="card"><div class="card-h">p95 latency by method — measured (Python, this machine) vs reported</div><div class="plot" id="rt-methods"></div></div>
+      <div class="card note-card">Latency is measured per planning step, capture → command, inside this Python implementation (NumPy/SciPy/PyTorch on CPU). The paper reports a Jetson Orin-class target with distilled students, so absolute numbers are not comparable; the ranking across methods is.</div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/js/gl.js"></script>
+<script src="/static/js/core.js"></script>
+<script src="/static/js/belief.js"></script>
+<script src="/static/js/loc_nav.js"></script>
+<script src="/static/js/study.js"></script>
+</body>
+</html>
